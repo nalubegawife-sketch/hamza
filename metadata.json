@@ -1,0 +1,11 @@
+{
+  "name": "Habibi",
+  "description": "A production-grade Digital Spiritual Haven with Quran Engine, Hasanat gamification, Hadith library, AI Companion, GitHub integration, and offline-first persistence.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "emailVerified": { "type": "boolean" },
+        "hasanat": { "type": "number" },
+        "isPremium": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "hasanat"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A chat message",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["text", "image"] }
+      },
+      "required": ["senderId", "text", "timestamp"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "A private or group chat room",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["private", "group"] },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "type", "updatedAt"]
+    },
+    "AIConversation": {
+      "title": "AIConversation",
+      "description": "A conversation with the Islamic Companion",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "updatedAt", "createdAt"]
+    },
+    "AIMessage": {
+      "title": "AIMessage",
+      "description": "A message in an AI conversation",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "content", "timestamp"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "A marketplace listing",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerPhoto": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "sold", "deleted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "price", "sellerId", "status", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "A social connection request between users",
+      "type": "object",
+      "properties": {
+        "fromId": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromPhoto": { "type": "string" },
+        "toId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromId", "toId", "status", "createdAt"]
+    },
+    "ChatRequest": {
+      "title": "ChatRequest",
+      "description": "A request to start a private chat",
+      "type": "object",
+      "properties": {
+        "fromId": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromPhoto": { "type": "string" },
+        "toId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromId", "toId", "status", "createdAt"]
+    },
+    "AyahBookmark": {
+      "title": "AyahBookmark",
+      "description": "A bookmarked Quranic verse",
+      "type": "object",
+      "properties": {
+        "number": { "type": "number" },
+        "surahNumber": { "type": "number" },
+        "numberInSurah": { "type": "number" },
+        "text": { "type": "string" },
+        "translation": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["number", "surahNumber", "numberInSurah", "text", "createdAt"]
+    },
+    "AdhkarProgress": {
+      "title": "AdhkarProgress",
+      "description": "User progress for daily adhkar",
+      "type": "object",
+      "properties": {
+        "adhkarId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "lastCompletedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adhkarId", "completed", "lastCompletedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User records"
+    },
+    "/users/{userId}/adhkarProgress/{progressId}": {
+      "schema": "AdhkarProgress",
+      "description": "User daily adhkar completion tracking"
+    },
+    "/users/{userId}/ayahBookmarks/{bookmarkId}": {
+      "schema": "AyahBookmark",
+      "description": "User saved ayahs"
+    },
+    "/rooms/{roomId}": {
+      "schema": "ChatRoom",
+      "description": "Chat rooms"
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a room"
+    },
+    "/ai_conversations/{convId}": {
+      "schema": "AIConversation",
+      "description": "Historical AI chats"
+    },
+    "/ai_conversations/{convId}/messages/{msgId}": {
+      "schema": "AIMessage",
+      "description": "Messages in an AI chat"
+    },
+    "/listings/{listingId}": {
+      "schema": "Listing",
+      "description": "Marketplace listings"
+    },
+    "/chat_requests/{requestId}": {
+      "schema": "ChatRequest",
+      "description": "Pending chat requests"
+    },
+    "/friend_requests/{requestId}": {
+      "schema": "FriendRequest",
+      "description": "User connection requests"
+    }
+  }
+}
